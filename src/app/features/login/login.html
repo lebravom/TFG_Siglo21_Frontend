@@ -1,0 +1,68 @@
+<div class="login-container">
+  
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>Bienvenido</mat-card-title>
+      <mat-card-subtitle>Ingresa tus credenciales para continuar</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="loginForm">
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Correo Electrónico</mat-label>
+          <input matInput formControlName="email" placeholder="ejemplo@correo.com">
+          <mat-icon matPrefix>email</mat-icon>
+          
+          @if (loginForm.get('email')?.hasError('required')) {
+            <mat-error>El correo es requerido</mat-error>
+          }
+          @if (loginForm.get('email')?.hasError('email')) {
+            <mat-error>Ingresa un correo válido</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password">
+          <mat-icon matPrefix>lock</mat-icon>
+          
+          <button mat-icon-button matSuffix (click)="mostrarContrasena($event)" [attr.aria-label]="'Ocultar contraseña'">
+            <mat-icon>{{hidePassword() ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+
+          @if (loginForm.get('password')?.hasError('required')) {
+            <mat-error>La contraseña es requerida</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Rol</mat-label>
+          <mat-select formControlName="role" placeholder="Selecciona un rol">
+            @for (role of roles; track role) {
+              <mat-option [value]="role">{{ role | titlecase }}</mat-option>
+            }
+          </mat-select>
+          
+          @if (loginForm.get('role')?.hasError('required')) {
+            <mat-error>Debes seleccionar un rol</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="actions">
+            <button mat-flat-button 
+                    color="primary" 
+                    type="button" 
+                    [disabled]="loginForm.invalid" 
+                    (click)="onSubmit()">
+              Ingresar
+            </button>
+            
+            <a mat-button color="primary" class="forgot-pass">¿Olvidaste tu contraseña?</a>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+</div>

@@ -1,0 +1,67 @@
+// Paleta de colores de la herramienta (personalizable)
+$primary-color: #1565c0;   // Azul corporativo, cámbialo por el color de tu herramienta
+$accent-color: #ff8f00;    // Naranja de contraste
+$background-light: #f5f5f5;
+
+.upload-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  background-color: $background-light;
+  padding: 2rem;
+}
+
+.upload-card {
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+
+  .file-input-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 2px dashed $primary-color;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #fafafa;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+
+    &:hover {
+      background-color: #f0f0f0;
+    }
+
+    mat-icon {
+      font-size: 36px;
+      color: $primary-color;
+    }
+
+    .file-name {
+      font-weight: 500;
+      color: #333;
+    }
+  }
+
+  .error-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: #d32f2f;
+    font-weight: 500;
+    background: #ffebee;
+    padding: 12px;
+    border-radius: 4px;
+  }
+
+  .upload-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .spinner {
+      margin-right: 4px;
+    }
+  }
+}

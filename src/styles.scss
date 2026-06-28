@@ -1,0 +1,57 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+
+@use '@angular/material' as mat;
+@use './paleta-colores' as my-palettes;
+@include mat.core();
+
+
+html, body {
+  height: 100%;
+}
+
+/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  --primary-color: #cc0000;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+}
+
+:root {
+  --sidenav-width: 300px;
+}
+
+$my-app-theme: mat.define-theme((
+  color: (
+    primary: my-palettes.$primary-palette,
+    tertiary: my-palettes.$tertiary-palette,
+  ),
+  typography: (
+    brand-family: Roboto,
+    plain-family: Roboto,
+  ),
+  density: (scale: 0)
+));
+
+html {
+  @include mat.all-component-themes($my-app-theme);
+  height: 100%;
+  --mat-sys-corner-full: 4px;
+  --mat-list-active-indicator-shape: 4px;
+  --mat-focus-indicator-border-radius: 4px;
+  /* 1. Para botones Flat (rellenos) y Raised (elevados) */
+  --mat-filled-button-container-shape: 4px;
+  --mat-button-filled-container-shape: 4px;
+  /* 2. Para botones Stroked (con borde) */
+  --mat-outlined-button-container-shape: 4px; 
+  /* 3. Para botones Text (sin fondo), afecta el hover */
+  --mat-text-button-container-shape: 4px;
+  --mat-button-text-container-shape: 4px;
+  /* 4. Opcional: Para botones protegidos (una variante poco común) */
+  --mat-protected-button-container-shape: 4px;
+
+}

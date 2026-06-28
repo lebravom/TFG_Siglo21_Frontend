@@ -1,0 +1,62 @@
+<div class="variables-form-container">
+  <form [formGroup]="formulario" (ngSubmit)="guardarCambios()" novalidate>
+    
+    <div class="table-header-simulado">
+      <span>Nuclide Name</span>
+      <span>ID Confidence</span>
+      <span>Activity</span>
+      <span>Uncertainty</span>
+      <span class="action-col">Acción</span>
+    </div>
+
+    <div formArrayName="variables" class="filas-container">
+      
+      @for (variableCtrl of variablesArray.controls; track variableCtrl) {
+        
+        <div [formGroupName]="$index" class="variable-row">
+          
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput formControlName="nuclideName" placeholder="Ej. Co-60">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput type="number" formControlName="IdConfidence" step="0.01">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput formControlName="Activity" placeholder="Ej. 1.5E+03">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput formControlName="ActivityUncertainty" placeholder="Ej. 5.0E+01">
+          </mat-form-field>
+
+          <button mat-icon-button color="warn" type="button" 
+                  (click)="eliminarFila($index)" 
+                  matTooltip="Eliminar variable"
+                  [disabled]="variablesArray.length === 1 || esInvitado()">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="add-button-container">
+      <button mat-stroked-button color="primary" type="button" (click)="agregarFila()">
+        <mat-icon>add</mat-icon>
+        Agregar Nueva Variable
+      </button>
+    </div>
+
+    <div class="form-actions">
+      <button mat-button type="button" (click)="cancelar.emit()">
+        Cancelar
+      </button>
+      
+      <button mat-flat-button color="primary" type="submit" [disabled]="formulario.invalid || formulario.pristine || esInvitado() || medicionCerrada()">
+        <mat-icon>save</mat-icon>
+        Guardar Variables
+      </button>
+    </div>
+  </form>
+</div>

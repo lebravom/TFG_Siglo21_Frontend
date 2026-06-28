@@ -1,0 +1,37 @@
+mat-sidenav-container {
+  height: calc(100vh - 64px);
+}
+.content {
+  padding: 16px;
+}
+.profile-button{
+    margin-left: auto;
+    border-radius: 100%;
+}
+
+.boton-menu {
+    color: #CC0000;
+}
+
+mat-toolbar{
+    position:relative;
+    z-index: 5;
+    
+    mat-icon-button {
+     color: #CC0000;
+    }
+}
+.toolbar-principal {
+    background: var(--mat-sys-surface);
+    color: var(--mat-sys-on-surface);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+              0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+mat-sidenav,
+mat-sidenav-content {
+  transition: all 500ms ease-in-out;
+}
+
+::ng-deep mat-flat-button {
+  border-radius: 4px;
+}

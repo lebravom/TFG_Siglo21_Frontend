@@ -1,0 +1,22 @@
+<div class="sidenav-header">
+    <img [width]="profilePicSize()" [height]="profilePicSize()" [src]="store.user()?.image || 'public/default-user.png'", alt="Foto de perfil">
+    <div class="header-text" [class.hide-header-text]="sideNavcollapsed()">
+        <h2>Hola,{{ store.user()?.name }}!</h2>
+        <p>Buenos días!</p>
+    </div>
+</div>
+<mat-nav-list >
+        @for (item of menuItems(); track item.label) {
+            <a mat-list-item 
+            class="menu-item"
+            [routerLink]="item.route" 
+            routerLinkActive="selected-menu-item"
+            #rla="routerLinkActive" 
+            [activated]="rla.isActive">
+                <mat-icon matListItemIcon color="primary" [fontSet]="rla.isActive ? 'material-icons' : 'material-icons-outlined'">{{ item.icon }}</mat-icon> 
+                @if(!sideNavcollapsed()) {
+                    <span matListItemTitle >{{ item.label }}  </span>
+                }
+            </a>
+        }
+</mat-nav-list>

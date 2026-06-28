@@ -1,0 +1,62 @@
+.sidenav-header .header-text{
+    transition: all 500ms ease-in-out;
+    overflow: hidden;
+}
+
+.sidenav-header {
+    padding-top: 24px;
+    text-align: center;
+
+    img {
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 10px;
+        transition: 500ms ease-in-out;
+    } 
+}
+
+.header-text {
+    height: 3rem;
+    h2 {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+    p {
+        margin: 0;
+        font-size: 0.8rem;
+    }
+
+}
+
+.hide-header-text {
+    opacity: 0;
+    height: 0px !important;
+    overflow: hidden;
+
+}
+
+.menu-item {
+  border-left: 5px solid;
+  border-left-color: transparent;
+  
+  mat-icon {
+     color: #CC0000;
+  }
+
+  .hover{
+    border-radius: 0% !important;
+  }
+}
+
+//Active style - primary color css variable will be set in theming section
+.selected-menu-item {
+  border-left-color:  #CC0000;;
+  background: var(--mat-sys-primary-container);
+  border-left-style: solid;
+  border-radius: 0% !important;
+  mat-icon {
+     color: #CC0000;
+  }
+}
+

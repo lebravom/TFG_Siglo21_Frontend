@@ -1,0 +1,45 @@
+.variables-form-container {
+  padding: 16px 0;
+}
+
+.table-header-simulado {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 60px;
+  gap: 16px;
+  padding: 0 8px 8px 8px;
+  font-weight: 500;
+  color: #555;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 16px;
+  
+  .action-col {
+    text-align: center;
+  }
+}
+
+.filas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.variable-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 60px;
+  gap: 16px;
+  align-items: center;
+}
+
+.add-button-container {
+  margin-top: 16px;
+  padding: 8px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}

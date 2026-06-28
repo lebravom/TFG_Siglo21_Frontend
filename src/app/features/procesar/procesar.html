@@ -1,0 +1,43 @@
+<div class="upload-container">
+  <mat-card class="upload-card">
+    <mat-card-header>
+      <mat-card-title>Subir documento para procesar</mat-card-title>
+      <mat-card-subtitle>Formatos permitidos: PDF, DOCX, imágenes</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="file-input-area" (click)="fileInput.click()">
+        <input
+          #fileInput
+          type="file"
+          hidden
+          (change)="onFileSelected($event)"
+          accept=".pdf,.docx,.txt,.png,.jpg,.jpeg"
+          [disabled]="uploading"
+        />
+        <mat-icon>cloud_upload</mat-icon>
+        <span *ngIf="!selectedFile">Seleccione un archivo</span>
+        <span *ngIf="selectedFile" class="file-name">
+          {{ selectedFile.name }} ({{ selectedFile.size / 1024 | number:'1.0-1' }} KB)
+        </span>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        <mat-icon>error_outline</mat-icon> {{ errorMessage }}
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="uploadFile()"
+        [disabled]="!selectedFile || uploading"
+        class="upload-button"
+      >
+        <mat-spinner *ngIf="uploading" diameter="20" class="spinner"></mat-spinner>
+        {{ uploading ? 'Procesando...' : 'Enviar archivo' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

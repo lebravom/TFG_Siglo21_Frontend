@@ -1,0 +1,26 @@
+<mat-toolbar color="primary" class="toolbar-principal mat-elevation-z8" >
+  <button mat-icon-button class="boton-menu" (click)="collapsed.set(!collapsed())">
+    <mat-icon>menu</mat-icon>
+  </button>
+  @if (appStore.user(); as user){
+    <button mat-icon-button [mat-menu-trigger-for]="profileMenu" class="profile-button">
+        <img class="profile-pic" [width]="16" [height]="16" [src]="user.image" alt="Foto de perfil">
+    </button>
+        <mat-menu #profileMenu="matMenu">
+            <button mat-menu-item (click)="appStore.logout()">
+                <mat-icon>logout</mat-icon>
+                <span>Cerrar sesión</span>
+            </button>
+        </mat-menu>
+      } 
+
+</mat-toolbar>
+<mat-sidenav-container>
+  <mat-sidenav opened mode="side" [style.width]="sidenavWidth()">
+    <app-custom-sidenav [collapsed]="collapsed()"></app-custom-sidenav>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content" [style.marginLeft]="sidenavWidth()">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

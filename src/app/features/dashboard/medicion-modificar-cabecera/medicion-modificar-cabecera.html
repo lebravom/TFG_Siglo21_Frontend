@@ -1,0 +1,80 @@
+<div class="form-container" role="region" aria-label="Formulario de modificación de medición">
+  <form [formGroup]="formulario" (ngSubmit)="guardarCambios()" novalidate>
+    
+    <div class="form-grid">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Título de la Muestra</mat-label>
+        <input matInput formControlName="sampleTitle" 
+               aria-required="true" 
+               placeholder="Ej. Muestra Alpha">
+        @if (formulario.controls.sampleTitle.hasError('required')) {
+          <mat-error role="alert">El título es <strong>obligatorio</strong></mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput formControlName="sampleDescription" 
+                  rows="3" 
+                  placeholder="Análisis primario..."></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Tamaño de la Muestra</mat-label>
+        <input matInput formControlName="sampleSize" 
+               aria-required="true" 
+               placeholder="Ej. 10g o 15ml">
+        @if (formulario.controls.sampleSize.hasError('required')) {
+          <mat-error role="alert">El tamaño es <strong>obligatorio</strong></mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo de Muestra</mat-label>
+        <mat-select formControlName="sampleType" aria-required="true">
+          <mat-option value="SOLIDO">SOLIDO</mat-option>
+          <mat-option value="LIQUIDO">LIQUIDO</mat-option>
+          <mat-option value="GAS">GAS</mat-option>
+          <mat-option value="CENIZA">CENIZA</mat-option>
+          <mat-option value="N/A">N/A</mat-option>
+        </mat-select>
+        @if (formulario.controls.sampleType.hasError('required')) {
+          <mat-error role="alert">Debe seleccionar un <strong>tipo</strong></mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Geometría</mat-label>
+        <input matInput formControlName="sampleGeometry" 
+               placeholder="Ej. Cilindro, Esfera, N/A">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de Toma</mat-label>
+        <input matInput formControlName="sampleTakenOn" 
+               placeholder="DD/MM/AAAA HH:MM">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de Comienzo</mat-label>
+        <input matInput formControlName="acquisitionStarted" 
+               placeholder="DD/MM/AAAA HH:MM">
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button mat-button type="button" (click)="cancelar.emit()" 
+              aria-label="Cancelar modificación">
+        Cancelar
+      </button>
+      
+      <button mat-flat-button color="primary" type="button" 
+        (click)="guardarCambios()"
+        [disabled]="formulario.invalid || formulario.pristine || esInvitado() || !!medicion().fecha_validacion || !!medicion().fecha_aprobacion"
+        aria-label="Guardar cambios de la medición">
+  <mat-icon>save</mat-icon>
+  Guardar Cambios
+</button>
+    </div>
+  </form>
+</div>
