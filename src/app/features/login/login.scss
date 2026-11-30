@@ -2,7 +2,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh; /* Ocupa toda la pantalla */
+  min-height: 100vh;
+  box-sizing: border-box;
   background-color: var(--mat-sys-background); /* Usa el fondo de tu tema */
   padding: 20px;
 }
@@ -54,4 +55,10 @@ mat-card-content {
     align-self: center;
     font-size: 14px;
   }
+}
+
+.form-error {
+  margin: -14px 0 0 16px;
+  color: var(--mat-sys-error);
+  font-size: 12px;
 }

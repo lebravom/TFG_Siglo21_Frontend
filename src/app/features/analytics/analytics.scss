@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.analytics-page {
+  width: 100%;
+  min-height: calc(100vh - 6rem);
+}
+
+metabase-dashboard {
+  display: block;
+  width: 100%;
+  min-height: calc(100vh - 6rem);
+}
+
+.analytics-state {
+  padding: 2rem;
+  text-align: center;
+}
+
+.analytics-error {
+  color: #b91c1c;
+}

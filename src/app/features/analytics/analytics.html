@@ -1,1 +1,13 @@
-<p>analytics works!</p>
+<section class="analytics-page" aria-label="Dashboard analítico">
+  @if (cargando()) {
+    <p class="analytics-state" role="status">Cargando dashboard...</p>
+  } @else if (error()) {
+    <p class="analytics-state analytics-error" role="alert">{{ error() }}</p>
+  } @else if (token(); as embedToken) {
+    <metabase-dashboard
+      [attr.token]="embedToken"
+      with-title="true"
+      with-downloads="true">
+    </metabase-dashboard>
+  }
+</section>

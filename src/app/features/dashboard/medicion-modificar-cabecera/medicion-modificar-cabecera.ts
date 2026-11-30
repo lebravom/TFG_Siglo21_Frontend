@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { AppStore } from '../../../app.store';
-import { UserRoles } from '../../../models/user-roles.model';
+
 
 @Component({
   selector: 'app-medicion-modificar-cabecera', 
@@ -33,7 +33,7 @@ export class MedicionModificarCabecera {
 
   // Evaluar si es invitado para anular la mufa.
   private readonly appStore = inject(AppStore);
-  esInvitado = computed(() => this.appStore.user()?.role === UserRoles.INVITADO);
+  
 
   // Definición con Typed Forms (Estricto y sin nulls)
   formulario = new FormGroup({

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { afterNextRender, Component, inject, Injector } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
@@ -31,6 +31,7 @@ export class Procesar {
   private readonly API_URL = 'http://localhost:8000/api/v1/procesar';
   private http = inject(HttpClient);
   private dialog = inject(MatDialog);
+  private readonly injector = inject(Injector);
 
   selectedFile: File | null = null;
   uploading = false;
@@ -59,7 +60,9 @@ export class Procesar {
       next: (response) => {
         // Respuesta exitosa del backend -> archivo procesado correctamente
         this.uploading = false;
-        this.mostrarDialogoExito();
+        afterNextRender(() => this.mostrarDialogoExito(), {
+          injector: this.injector
+        });
       },
       error: (err) => {
         this.uploading = false;

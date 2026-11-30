@@ -70,7 +70,7 @@
       
       <button mat-flat-button color="primary" type="button" 
         (click)="guardarCambios()"
-        [disabled]="formulario.invalid || formulario.pristine || esInvitado() || !!medicion().fecha_validacion || !!medicion().fecha_aprobacion"
+        [disabled]="formulario.invalid || formulario.pristine  || !!medicion().fecha_validacion || !!medicion().fecha_aprobacion"
         aria-label="Guardar cambios de la medición">
   <mat-icon>save</mat-icon>
   Guardar Cambios

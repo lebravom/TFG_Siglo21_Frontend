@@ -5,6 +5,7 @@ import { MatListModule } from '@angular/material/list';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MenuItem } from '../../models/menuItem.model';
 import { AppStore } from '../../app.store';
+import { isAdministratorRole } from '../guards/auth.guards';
 
 @Component({
   selector: 'app-custom-sidenav',
@@ -22,15 +23,12 @@ export class CustomSidenav {
   ]);
 
   menuItems = computed(() => {
-    const rolActual = this.store.user()?.role;
-    
-    if (rolActual === 'INVITADO') {
-      // Excluimos la ruta 'procesar-medicion'
-      return this.rutasBase().filter((item: MenuItem) => item.route !== 'procesar-medicion');
-    }
-    
-    // Si es otro rol (ADMIN, ANALISTA, etc.), devolvemos todas las rutas
-    return this.rutasBase();
+    const items = this.rutasBase();
+    const user = this.store.user();
+
+    return isAdministratorRole(user?.rol ?? user?.role)
+      ? [...items, { label: 'Usuarios', icon: 'manage_accounts', route: 'usuarios' }]
+      : items;
   });
 
 
@@ -41,4 +39,11 @@ export class CustomSidenav {
     this.sideNavcollapsed.set(val);
   }
   profilePicSize = computed(() => this.sideNavcollapsed() ? '32' : '100');
+
+  onAvatarError(event: Event) {
+    const img = event.target as HTMLImageElement;
+    if (!img.src.endsWith('/default-user.png')) {
+      img.src = '/default-user.png';
+    }
+  }
 }

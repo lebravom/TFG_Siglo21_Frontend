@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { MedicionesDashboard } from './features/dashboard/dashboard';
 import { Procesar } from './features/procesar/procesar';
 import { Analytics } from './features/analytics/analytics';
-import { redirigirDashboardSiAutenticado, redirigirLoginSiNoAutenticado } from './shared/guards/auth.guards';
+import { redirigirDashboardSiAutenticado, redirigirLoginSiNoAutenticado, soloAdministrador } from './shared/guards/auth.guards';
 
 export const routes: Routes = [
     {
@@ -31,6 +31,11 @@ export const routes: Routes = [
         {
             path: 'analytics',
             component: Analytics
+        },
+        {
+            path: 'usuarios',
+            loadComponent: () => import('./features/usuarios/usuarios').then(m => m.Usuarios),
+            canActivate: [soloAdministrador()]
         }]
     }
     

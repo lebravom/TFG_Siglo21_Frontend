@@ -2,18 +2,25 @@
   <button mat-icon-button class="boton-menu" (click)="collapsed.set(!collapsed())">
     <mat-icon>menu</mat-icon>
   </button>
+  <span class="spacer"></span>
   @if (appStore.user(); as user){
-    <button mat-icon-button [mat-menu-trigger-for]="profileMenu" class="profile-button">
-        <img class="profile-pic" [width]="16" [height]="16" [src]="user.image" alt="Foto de perfil">
+    <button mat-button [mat-menu-trigger-for]="profileMenu" class="profile-button">
+        <img class="profile-pic" [width]="24" [height]="24" [src]="user.image || '/default-user.png'" (error)="onAvatarError($event)" alt="Foto de perfil">
+        <span class="user-name">{{ user.name }}</span>
+        <mat-icon>arrow_drop_down</mat-icon>
     </button>
-        <mat-menu #profileMenu="matMenu">
-            <button mat-menu-item (click)="appStore.logout()">
-                <mat-icon>logout</mat-icon>
-                <span>Cerrar sesión</span>
-            </button>
-        </mat-menu>
-      } 
-
+    <mat-menu #profileMenu="matMenu">
+        <button mat-menu-item disabled class="role-info-item">
+            <mat-icon>badge</mat-icon>
+            <span>Rol: <strong>{{ user.role ?? 'Usuario' }}</strong></span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="appStore.logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Cerrar sesión</span>
+        </button>
+    </mat-menu>
+  } 
 </mat-toolbar>
 <mat-sidenav-container>
   <mat-sidenav opened mode="side" [style.width]="sidenavWidth()">

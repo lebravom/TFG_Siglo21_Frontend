@@ -7,7 +7,7 @@ import { Variable } from '../../../models/medicion.model';
 import { MedicionModificarVariables } from './medicion-modificar-variables';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppStore } from '../../../app.store';
-import { UserRoles } from '../../../models/user-roles.model';
+
 
 @Component({
   selector: 'app-variables-editar-dialog',
@@ -38,8 +38,11 @@ import { UserRoles } from '../../../models/user-roles.model';
     </mat-dialog-content>
   `,
   styles: [`
-    mat-dialog-content { padding-top: 8px !important; min-width: 900px; overflow-x: hidden; }
-    .loading-container { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 0; }
+    :host { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+    h2 { flex: 0 0 auto; margin: 0; padding: 12px 20px; }
+    mat-dialog-content { box-sizing: border-box; display: flex; flex: 1 1 auto; width: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: none; margin: 0; padding: 0 12px 12px !important; overflow: hidden !important; }
+    app-medicion-modificar-variables { display: block; width: 100%; height: 100%; min-height: 0; }
+    .loading-container { display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; }
     .loading-container p { color: #666; font-style: italic; margin: 0; }
   `]
 })

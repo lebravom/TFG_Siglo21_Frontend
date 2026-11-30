@@ -1,0 +1,61 @@
+<section class="usuarios-page">
+  <header class="page-header">
+    <div>
+      <h1>Gestión de usuarios</h1>
+      <p>Consulta, actualiza o elimina usuarios registrados.</p>
+    </div>
+    <button mat-stroked-button type="button" (click)="cargarUsuarios()" [disabled]="cargando()">
+      <mat-icon>refresh</mat-icon>
+      Actualizar lista
+    </button>
+  </header>
+
+  @if (cargando()) {
+    <p class="status-message" role="status">Cargando usuarios...</p>
+  } @else if (errorCarga()) {
+    <p class="status-message" role="alert">No se pudo obtener el listado. Intenta nuevamente.</p>
+  } @else if (usuarios().length === 0) {
+    <p class="status-message">No hay usuarios registrados.</p>
+  } @else {
+    <div class="table-container">
+      <table mat-table [dataSource]="usuarios()" class="users-table">
+        <ng-container matColumnDef="username">
+          <th mat-header-cell *matHeaderCellDef>Usuario</th>
+          <td mat-cell *matCellDef="let usuario">{{ usuario.username }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef>Correo electrónico</th>
+          <td mat-cell *matCellDef="let usuario">{{ usuario.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rol">
+          <th mat-header-cell *matHeaderCellDef>Rol</th>
+          <td mat-cell *matCellDef="let usuario">{{ usuario.rol }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="activo">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let usuario">{{ usuario.activo ? 'Activo' : 'Inactivo' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <td mat-cell *matCellDef="let usuario">
+            <button mat-icon-button type="button" aria-label="Actualizar usuario"
+              (click)="editar(usuario)" [disabled]="eliminandoId() !== null">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button type="button" aria-label="Eliminar usuario"
+              (click)="eliminar(usuario)" [disabled]="eliminandoId() !== null">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+      </table>
+    </div>
+  }
+</section>

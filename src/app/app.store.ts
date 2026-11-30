@@ -1,14 +1,19 @@
 import { inject } from "@angular/core";
 import { Router } from "@angular/router";
 import { patchState, signalStore, withMethods, withState } from "@ngrx/signals";
-import { UserRoles } from "./models/user-roles.model";
+import { rxMethod } from "@ngrx/signals/rxjs-interop";
+import { catchError, of, pipe, switchMap, tap, throwError } from "rxjs";
+import { UsuarioService } from "./services/usuario.service";
+
 
 export interface User {
-    email: string;
+    id?: number;
+    email?: string;
     name?: string;
-    role: UserRoles;
-    password: string;
+    username?: string;
     image?: string;
+    role?: string;
+    rol?: string;
 }
 
 type AppState = {user: User | undefined };
@@ -18,36 +23,69 @@ const initialState: AppState = { user: undefined };
 export const AppStore = signalStore(
     {providedIn: 'root'},
     withState(initialState),
-    withMethods((store, router = inject(Router)) => ({
-       login: (credentials: { email: string; password: string;  role: UserRoles; }) => { 
-        
-        const mockUsers: User[] = [
-        {email: "admin@example.com", password:"123456", name: "Administrador de usuarios", role: UserRoles.ADMIN,  image: "User-No-Background.png"},
-        {email: "analista@example.com", password:"123456", name: "Analista Laboratorio", role: UserRoles.ANALISTA, image: "User-No-Background.png"},
-        {email: "supervisor@example.com", password:"123456", name: "Supervisor Laboratorio", role: UserRoles.SUPERVISOR, image: "User-No-Background.png"},
-        {email: "invitado@example.com", password:"123456", name: "Invitado", role: UserRoles.INVITADO, image: "User-No-Background.png"}
-        ];
-        
-        const usuarioValido = mockUsers.find(u => 
-            u.email === credentials.email &&
-            u.password === credentials.password &&
-            u.role === credentials.role
-        );
+    withMethods((store, router = inject(Router), usuarioService = inject(UsuarioService)) => ({
+        login: (credentials: { email: string; password: string }) => {
+            return usuarioService.login({
+                username: credentials.email,
+                password: credentials.password
+            }).pipe(
+                switchMap((response) => {
+                    usuarioService.guardarToken(response.access_token);
+                    return usuarioService.obtenerUsuarioActual();
+                }),
+                tap((usuario) => {
+                    patchState(store, {
+                        user: {
+                            id: usuario.id,
+                            email: usuario.email,
+                            username: usuario.username,
+                            name: usuario.username,
+                            image: usuario.image_file ?? undefined,
+                            role: usuario.rol,
+                            rol: usuario.rol
+                        }
+                    });
+                    router.navigate(['/dashboard']);
+                }),
+                catchError((error) => {
+                    usuarioService.eliminarToken();
+                    patchState(store, { user: undefined });
+                    return throwError(() => error);
+                })
+            );
+        },
+        loadUserFromToken: rxMethod<void>(
+            pipe(
+                switchMap(() => {
+                    if (!usuarioService.obtenerToken()) return of(null);
 
-        if (usuarioValido){
-            // actrualizar el estado agregando el usuario.
-            patchState(store, { user:usuarioValido});
-
-                // llamar a la funcion navigate
-            router.navigate(['dashboard']);
-        } else {
-           console.error('Error de autenticación: Verifique que el email, la contraseña y el rol seleccionado sean correctos.'); 
-        }
-        
-    },
-    
+                    return usuarioService.obtenerUsuarioActual().pipe(
+                        tap((usuario) => {
+                            patchState(store, {
+                                user: {
+                                    id: usuario.id,
+                                    email: usuario.email,
+                                    username: usuario.username,
+                                    name: usuario.username,
+                                    image: usuario.image_file ?? undefined,
+                                    role: usuario.rol,
+                                    rol: usuario.rol
+                                }
+                            });
+                        }),
+                        catchError((error) => {
+                            console.error('Token inválido o expirado', error);
+                            usuarioService.eliminarToken();
+                            patchState(store, { user: undefined });
+                            return of(null);
+                        })
+                    );
+                })
+            )
+        ),
         logout: () => {
-            patchState(store, {user: undefined});
+            usuarioService.eliminarToken();
+            patchState(store, { user: undefined });
             router.navigate(['/login']);
         }
     }))
